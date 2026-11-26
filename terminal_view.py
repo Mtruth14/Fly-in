@@ -47,6 +47,31 @@ class TerminalRenderer:
         for moves in result.turns:
             out.write(" ".join(self.format_move(m) for m in moves) + "\n")
 
+    def capacity_rows(
+        self, result: SimulationResult, turn: int
+    ) -> List[str]:
+        """Describe zone and link usage after a 1-based turn."""
+        counts: Dict[str, int] = {}
+        for state in result.snapshots[turn]:
+            if state.zone is not None:
+                counts[state.zone] = counts.get(state.zone, 0) + 1
+        rows: List[str] = []
+        for zone in self._graph.zones:
+            if zone.name in counts:
+                cap = zone.capacity
+                limit = "inf" if cap is None else str(cap)
+                rows.append(
+                    f"Zone {zone.name}: {counts[zone.name]}/{limit} drones"
+                )
+        for key, used in result.link_usage[turn - 1].items():
+            conn = self._graph.get_connection(*key)
+            if conn is not None:
+                rows.append(
+                    f"Connection {conn.name}: {used}/{conn.capacity} "
+                    "capacity used"
+                )
+        return rows
+
     def print_visual(
         self,
         result: SimulationResult,
