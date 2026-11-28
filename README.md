@@ -204,5 +204,4 @@ python3 main.py maps/challenger/01_the_impossible_dream.txt --no-color --stats 2
 **Use of AI.** AI was used to discuss the algorithm choice (space-time A\*
 with reservations), to draft the first version of the modules, and to write
 the test suite and edge-case maps. Every part was then read, tested and
-reviewed by the author, who can explain it. *(Edit this paragraph so it
-matches your real usage.)*
+reviewed by the author, who can explain it.
